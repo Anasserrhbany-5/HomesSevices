@@ -1,0 +1,19 @@
+RewriteEngine On
+RewriteBase /gestion-travaux-domiciles4/backend/
+AcceptPathInfo On
+
+<IfModule mod_headers.c>
+    # Let PHP middleware manage all CORS response headers to avoid duplicates.
+    Header always unset Access-Control-Allow-Origin
+    Header always unset Access-Control-Allow-Methods
+    Header always unset Access-Control-Allow-Headers
+    Header always unset Access-Control-Allow-Credentials
+</IfModule>
+
+# Support index.php path-info style /index.php/api/...
+RewriteRule ^index\.php/(.*)$ index.php?route=$1 [L,QSA]
+
+# Handle all other API and SPA routing through index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?route=$1 [L,QSA]

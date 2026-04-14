@@ -1,0 +1,19 @@
+# Backend
+backend/logs
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode
+.idea
+.DS_Store
+*.suo
+*.sln
+*.sw?
+
+# PHP
+*.cache
+

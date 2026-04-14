@@ -1,0 +1,120 @@
+Rapport de projet - Gestion Travaux à Domicile
+
+1. Présentation
+----------------
+Nom du projet : Gestion Travaux Domiciles 4
+Objectif : Plateforme web pour gérer les demandes de service à domicile (clients, workers, admins).
+Stack technique : React (front-end), PHP (back-end), MySQL (BDD), Tailwind CSS, JWT, Dark Mode.
+Date révision : 21 mars 2026
+Auteur : [Votre nom]
+
+2. Fonctionnalités implémentées
+--------------------------------
+A. Authentification et rôles
+- Inscription + connexion
+- JWT + middleware d'authentification
+- Rôles : admin, worker, client
+
+B. Gestion services
+- CRUD services (admin via APIs)
+- Vue client pour choisir et demander un service
+
+C. Gestion jobs
+- Demandes de jobs, attribution, suivi du statut (accepté, terminé, annulé)
+- Vue worker pour jobs disponibles et leurs jobs assignés
+- Vue client pour suivi propres demandes
+
+D. Chat interne
+- Conversations et messages client <-> worker
+- API / chat via backend ChatController
+
+E. Notifications
+- Lecture / marquage lu / suppression
+
+F. Profil utilisateur
+- Edition profil, changement de mot de passe
+
+G. Support / Assistance
+- Formulaire client /support (catégorie, priorité, message)
+- Envoi de mail et fallback en log fichiers
+- Interface admin /admin/support pour voir, exporter, filtrer, marquer résolu, supprimer
+
+H. Dark Mode (NOUVEAU)
+- Bouton toggle soleil/lune dans header
+- Sauvegarde automatique préférence utilisateur (localStorage)
+- Détection automatique préférence système
+- Styles complets pour tous composants (cartes, inputs, boutons, modales)
+- Transitions fluides entre thèmes
+
+I. UI/UX
+- Tableaux de bord réactifs, cards, charts, icônes (lucide-react)
+- Devise passe de € à DH partout
+- Interface bilingue arabe (RTL)
+
+3. Architecture API (routes principales)
+----------------------------------------
+/ backend/index.php API REST
+- POST /api/register
+- POST /api/login
+- GET/POST /api/requests
+- GET /api/reviews (POST)
+- GET /api/jobs/available, /api/jobs/assigned, POST /api/jobs/accept/reject, PUT /api/jobs/status
+- GET/PUT/DELETE /api/users
+- GET/POST/PUT/DELETE /api/services
+- GET /api/admin/requests, /api/admin/jobs, /api/admin/support, /api/admin/support-export, DELETE /api/admin/support-clear
+- POST /api/support/send-email
+
+4. Développement et corrections récentes
+----------------------------------------
+- Problème trouvé : 404 sur /api/admin/support par duplication de case 'admin' dans index.php.
+- Correction : fusion des routes admin dans un seul bloc, support endpoint lié, message d'erreur 404 retiré.
+- Tests : endpoint fonctionne après correction auth required.
+- Validation : `npm run build` réussi avec modules dark mode inclus (2334 modules, 807KB).
+
+5. Installation / usage
+-----------------------
+Prérequis : XAMPP avec Apache + PHP 8+, Node.js, npm.
+- `npm install`
+- `npm run build`
+- Lancer Apache dans dossier `C:\Xampp1\htdocs\gestion-travaux-domiciles4`.
+- Accéder en local : http://localhost/gestion-travaux-domiciles4
+- API : http://localhost/gestion-travaux-domiciles4/backend/index.php/api/...
+
+Configuration Dark Mode :
+- Bouton toggle dans header (soleil/lune)
+- Préférence sauvegardée automatiquement
+- Détection préférence système par défaut
+
+Configuration i18n :
+- Fichiers traduction : src/locales/fr, src/locales/en, src/locales/ar
+- Changer langue via sélecteur dans header
+- Langue par défaut : Français, détection auto navigateur.
+
+6. Recommandations
+------------------
+- Activer hors environnement dev : SSL, CORS strict, validation des fichiers joints.
+- Ajouter tests unitaires (PHPUnit) et tests e2e (Cypress).
+- Conserver logs de support dans base de données SQL pour audit et filtres performants.
+- Optimiser taille bundle avec code-splitting pour réduire 807KB.
+- Ajouter plus de thèmes personnalisables (couleurs, polices).
+- Augmenter cache pour les fichiers CSS/JS chiffrés taille 868KB.
+
+7. Fichiers clés
+----------------
+- frontend : src/App.jsx, src/pages/admin/AdminSupport.jsx, src/pages/client/Support.jsx, src/utils/api.js
+- dark mode : src/context/ThemeContext.jsx, src/components/common/ThemeToggle.jsx, src/index.css (styles dark)
+- i18n : src/i18n.js, src/locales/{fr,en,ar}/translation.json, src/components/common/LanguageSwitcher.jsx
+- backend : backend/index.php, backend/controllers/SupportController.php, backend/controllers/AdminSupportController.php, backend/middleware/auth.php
+- logs : backend/logs/support-requests.log
+- config : backend/config/database.php
+
+8. Annexes
+----------
+- PHP controllers implémentent gestion des erreurs et responses JSON.
+- Conventions REST, utilisation de content-type application/json.
+- Encodage UTF-8, support complet dark mode avec Tailwind CSS.
+- Context React pour gestion thème, localStorage pour persistance.
+- i18next gère interpolation, détection langue, sauvegarde locale.
+
+Fin du rapport.
+
